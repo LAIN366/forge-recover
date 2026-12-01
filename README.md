@@ -80,9 +80,9 @@ RTX 3050 Laptop 4 GiB 建议训练 `YOLO11s-seg`，使用 640 输入、AMP 和 b
 | 相邻双桌双臂搬箱 | 在简化双桌场景中完成双臂接近、托举和运输，支持录制仿真视频 | `scripts/dual_arm_transport_demo.py` | `scripts/cruzr_sim/scenes/`、`results/two_table_video*.jsonl` | 已实现，持续优化动作自然度 |
 | 搬运故障诊断与恢复 | 注入滑落、接触丢失、视觉遮挡、同步延迟和动态障碍，执行诊断、重抓与续运 | `scripts/dual_arm_transport_demo.py`、`scripts/run_dual_arm_experiments.py` | `results/fsm_*`、`results/slip_*`、`results/paper/` | 已实现机制闭环，多种子统计仍需扩充 |
 | ROS 轨迹提取与回放 | 从 ROS 2 bag 提取地图和实机轨迹，并在 RViz 中显示地图、参考路线和实际轨迹 | `scripts/extract_rosbag_route.py`、`scripts/replay_traj1_rviz.sh` | `data/my_traj1/my_traj1_0.db3`、`data/my_traj1/routes.json` | 已实现 |
-| MPPI 底盘路线跟踪 | 使用 Nav2 MPPI 控制器跟踪给定路线，发布底盘位姿、车体标记和轨迹 | `scripts/run_route_only_mppi.py`、`scripts/send_follow_path.py` | `nav2_mppi_controller.yaml`、`scripts/rviz_bag_view.rviz` | 已实现仿真验证，实机参数待标定 |
+| MPPI 底盘路线跟踪 | 使用 Nav2 MPPI 控制器跟踪给定路线，发布底盘位姿、车体标记和轨迹 | `scripts/run_route_only_mppi.py`、`scripts/send_follow_path.py` | `configs/navigation/nav2_mppi_controller.yaml`、`scripts/rviz_bag_view.rviz` | 已实现仿真验证，实机参数待标定 |
 | 路线驱动的 MuJoCo 场景 | 将地图中的主要障碍、围墙和参考路线对齐到 MuJoCo，按轮式底盘运动约束驱动机器人 | `scripts/run_rosbag_route_base.py`、`scripts/build_map_obstacles.py` | `data/my_traj1/map_obstacles.json`、`route_alignment.py` | 已实现基础闭环，地图对齐仍需实测校准 |
-| ACT 双臂模仿学习 | 使用示范数据训练双臂低层动作策略，验证不同随机种子下的抓取与托举泛化能力 | `scripts/act_transport_eval.py`、`collect_act_v4.sh` | `models/act_cruzr_preview.ts`、`models/act_cruzr_stats.npz`、`results/act_v4_batch/` | 已完成第一版，成功率与动作幅度仍需提升 |
+| ACT 双臂模仿学习 | 使用示范数据训练双臂低层动作策略，验证不同随机种子下的抓取与托举泛化能力 | `scripts/act_transport_eval.py`、`scripts/collect_act_v4.sh` | `models/act_cruzr_preview.ts`、`models/act_cruzr_stats.npz`、`results/act_v4_batch/` | 已完成第一版，成功率与动作幅度仍需提升 |
 | 抓取热力图与工件分割 | 根据箱体几何、凸起和视觉分割结果生成抓取质量分布，为双臂抓取点选择提供候选 | `scripts/ggcnn_box_heatmap.py`、`scripts/render_box_qpick_heatmap.py` | `models/ggcnn/`、`datasets/workpiece_seg_v1/`、`runs/segment/` | 原型已实现，尚未完全接入在线搬运闭环 |
 | ACT + 强化学习微调 | 在 ACT 预训练策略基础上，以抓取稳定性、托举高度、碰撞和动作平滑度为奖励进行微调 | 后续新增训练入口 | 计划输出强化学习权重、训练曲线和与纯 ACT 的对比结果 | 计划中 |
 | LLM 约束恢复决策 | 使用 LLM 在任务图允许的恢复原语中选择高层策略，确定性规划器负责安全校验和执行 | `scripts/cruzr_sim/recovery/llm_adapter.py` | `configs/llm/`、`results/llm_*` | 已有受限接口，不直接控制关节 |
@@ -95,31 +95,40 @@ RTX 3050 Laptop 4 GiB 建议训练 `YOLO11s-seg`，使用 640 输入、AMP 和 b
 ## 目录结构
 
 ```text
-dual_recovery/
-├── configs/                         # 可复现实验配置
+forge-recover/
+├── configs/
+│   ├── deployment/                  # 实机部署与验收配置
+│   ├── llm/                         # LLM 受限恢复配置
+│   ├── navigation/                  # Nav2 MPPI 参数与接口说明
+│   ├── default_experiment.json
+│   └── dual_arm_experiment.json
+├── data/my_traj1/                   # 轻量路线、地图与障碍参数
 ├── docs/                            # 架构、实验协议和项目执行计划
-├── robots/                          # Cruzr S2 URDF 与网格
+├── robots/                          # Cruzr S2 URDF 与网格模型
 ├── scripts/
 │   ├── cruzr_sim/
 │   │   ├── adapters/                # ROS 2 与真实机器人适配边界
-│   │   │   └── cruzr_sdk.py         # CruzrSdkBackend 实机执行后端
-│   │   ├── control/                 # 双臂 IK 与动力学夹爪
+│   │   ├── control/                 # 双臂 IK、夹爪与轨迹执行
 │   │   ├── diagnosis/               # 多模态异常检测与主动诊断
 │   │   ├── experiments/             # 指标、统计与实验设计
-│   │   ├── faults/                  # 种子化故障注入
-│   │   ├── perception/              # RGB-D、传感器同步与信念融合
-│   │   ├── planning/                # 分层规划、碰撞检测与风险代价
-│   │   ├── recovery/                # 约束恢复与滑落恢复策略
-│   │   ├── scenes/                  # 所有任务场景和场景参数
-│   │   ├── simulation/
-│   │   │   └── execution_backend.py # MuJoCoDualArmBackend 仿真执行后端
-│   │   └── tasks/                   # 任务图和物理任务执行
-│   │       └── execution_backend.py # 仿真/实机共用执行接口
-│   ├── dual_arm_transport_demo.py   # 双臂协同运输主入口
-│   ├── physical_grasp_demo.py       # 前期单臂抓取基线
-│   ├── run_dual_arm_experiments.py  # 双臂配对批量实验
-│   └── generate_research_manifest.py
-└── tests/                            # 核心算法单元测试
+│   │   ├── faults/                  # 可复现故障注入
+│   │   ├── perception/              # RGB-D 与多模态状态融合
+│   │   ├── planning/                # 分层规划与风险代价
+│   │   ├── recovery/                # 故障恢复策略
+│   │   ├── scenes/                  # MuJoCo 任务场景
+│   │   ├── simulation/              # 仿真执行后端
+│   │   └── tasks/                   # 任务图与物理任务执行
+│   ├── llm/                         # Qwen 客户端封装
+│   ├── run_box_route_mppi.sh        # 搬箱巡线一键入口
+│   ├── dual_arm_transport_demo.py   # 双臂搬运主入口
+│   ├── run_route_only_mppi.py       # 空载 MPPI 路线入口
+│   ├── act_transport_eval.py        # ACT 数据采集与评估
+│   └── run_dual_arm_experiments.py  # 批量实验入口
+├── tests/                            # 自动化测试
+├── third_party/cliport/              # CLIPort 对比实现
+├── requirements-repro.txt            # 搬箱巡线复现依赖
+├── requirements-plot.txt             # 绘图依赖
+└── README.md
 ```
 
 所有新场景必须放在 `scripts/cruzr_sim/scenes/`。Python 任务代码只负责加载场景、

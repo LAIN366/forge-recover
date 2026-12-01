@@ -11,7 +11,7 @@ set -u
 export PYTHONPATH="$ROOT:$ROOT/scripts${PYTHONPATH:+:$PYTHONPATH}"
 ROUTE="$ROOT/data/my_traj1/routes.json"
 MAP="$ROOT/data/my_traj1/map.npz"
-PARAMS="$ROOT/config/nav2_mppi_controller.yaml"
+PARAMS="$ROOT/configs/navigation/nav2_mppi_controller.yaml"
 LOG="$ROOT/results/box_route_mppi.jsonl"
 RVIZ="${RVIZ:-1}"
 HEADLESS="${HEADLESS:-0}"
