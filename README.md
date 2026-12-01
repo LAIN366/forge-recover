@@ -1,21 +1,18 @@
-# 多模态感知下任务图驱动的双臂协作分层规划与故障恢复研究
+# Forge Recover：Cruzr S2 双臂移动搬运与故障恢复
 
-本项目面向硕士论文题目：
+本项目基于 Cruzr S2、MuJoCo、ROS 2 和 Nav2，构建双臂抓取、移动底盘巡线、
+多模态状态感知、任务图调度和操作故障恢复的一体化仿真与实机迁移框架。
+项目提供可复现的任务入口、配置、测试和实验日志，用于验证从抓取、托举、
+路线运输到异常恢复的完整闭环。
 
-> **多模态感知下任务图驱动的双臂协作分层规划与故障恢复研究**
-
-基于 Cruzr S2 与 MuJoCo，研究复杂操作环境中的多模态状态感知、信念任务图、
-双臂分层运动规划以及操作故障自主恢复。项目目标不是只完成仿真动作，而是形成
-可比较、可消融、可统计并能够迁移到真实机器人的研究方法。
-
-## 研究内容
+## 项目目标
 
 1. 融合 RGB-D 6D 位姿、双臂接触力、夹爪接触和关节跟踪状态，构建带置信度的
    多模态操作信念状态。
 2. 构建支持节点在线更新、故障回退、双臂角色切换和任务续接的协作任务图。
-3. 研究任务层、双臂协调层和单臂运动层组成的分层规划，并以期望恢复代价和
+3. 实现任务层、双臂协调层和单臂运动层组成的分层规划，并以期望恢复代价和
    CVaR 尾部风险评价候选方案。
-4. 研究运输滑落、视觉退化、单臂失效、同步异常和动态障碍下的主动诊断、局部
+4. 支持运输滑落、视觉退化、单臂失效、同步异常和动态障碍下的主动诊断、局部
    重规划与操作恢复。
 
 ## 当前能力
@@ -33,10 +30,10 @@
   单臂失效、同步延迟和动态障碍故障
 - 运输滑落后的停止、腰部相机低头搜索、视觉重定位、双臂重抓、重新抬升和续运
 - 重抓失败重试、单侧失联支撑臂放回和双侧再次掉落恢复
-- JSONL 追踪、四组基线、配对随机种子、CSV 聚合和论文实验清单
+- JSONL 追踪、四组基线、配对随机种子、CSV 聚合和批量实验清单
 - Cruzr S2 实机控制端口与安全门控接口
 
-当前算法创新主线不是单独堆叠检测、任务图和恢复模块，而是建立统一闭环：任务
+当前系统主线不是单独堆叠检测、任务图和恢复模块，而是建立统一闭环：任务
 阶段提供故障转移先验，多模态观测递推故障后验，后验熵驱动信息增益探测，恢复
 规划再联合期望代价、上下文经验成功率与 CVaR 尾部风险选择方案。每次更新记录完整后验、
 熵和探测信息增益，可用于 B0/B1/B2/Ours 消融及诊断校准评价。
@@ -81,7 +78,7 @@ RTX 3050 Laptop 4 GiB 建议训练 `YOLO11s-seg`，使用 640 输入、AMP 和 b
 | 任务 | 目标与范围 | 主要入口 | 关键数据或结果 | 当前状态 |
 |---|---|---|---|---|
 | 相邻双桌双臂搬箱 | 在简化双桌场景中完成双臂接近、托举和运输，支持录制仿真视频 | `scripts/dual_arm_transport_demo.py` | `scripts/cruzr_sim/scenes/`、`results/two_table_video*.jsonl` | 已实现，持续优化动作自然度 |
-| 搬运故障诊断与恢复 | 注入滑落、接触丢失、视觉遮挡、同步延迟和动态障碍，执行诊断、重抓与续运 | `scripts/dual_arm_transport_demo.py`、`scripts/run_dual_arm_experiments.py` | `results/fsm_*`、`results/slip_*`、`results/paper/` | 已实现机制闭环，论文统计仍需扩充 |
+| 搬运故障诊断与恢复 | 注入滑落、接触丢失、视觉遮挡、同步延迟和动态障碍，执行诊断、重抓与续运 | `scripts/dual_arm_transport_demo.py`、`scripts/run_dual_arm_experiments.py` | `results/fsm_*`、`results/slip_*`、`results/paper/` | 已实现机制闭环，多种子统计仍需扩充 |
 | ROS 轨迹提取与回放 | 从 ROS 2 bag 提取地图和实机轨迹，并在 RViz 中显示地图、参考路线和实际轨迹 | `scripts/extract_rosbag_route.py`、`scripts/replay_traj1_rviz.sh` | `data/my_traj1/my_traj1_0.db3`、`data/my_traj1/routes.json` | 已实现 |
 | MPPI 底盘路线跟踪 | 使用 Nav2 MPPI 控制器跟踪给定路线，发布底盘位姿、车体标记和轨迹 | `scripts/run_route_only_mppi.py`、`scripts/send_follow_path.py` | `nav2_mppi_controller.yaml`、`scripts/rviz_bag_view.rviz` | 已实现仿真验证，实机参数待标定 |
 | 路线驱动的 MuJoCo 场景 | 将地图中的主要障碍、围墙和参考路线对齐到 MuJoCo，按轮式底盘运动约束驱动机器人 | `scripts/run_rosbag_route_base.py`、`scripts/build_map_obstacles.py` | `data/my_traj1/map_obstacles.json`、`route_alignment.py` | 已实现基础闭环，地图对齐仍需实测校准 |
@@ -202,11 +199,11 @@ MUJOCO_GL=egl PYTHONPATH=scripts python3 scripts/dual_arm_transport_demo.py \
 | Ours | 信念任务图 | 是 | 是 | 是 | 是 |
 
 机制级运输滑落先导实验中，B0/B1 最终位姿失败，B2/Ours 完成恢复。该结果只用于
-验证实验链路，不能替代多种子论文统计。
+验证实验链路，不能替代多种子统计。
 
-## 论文级实验
+## 批量实验与评估
 
-生成 30 个配对种子、三档严重度和四种方法的实验清单：
+生成 30 个配对种子、三档严重度和四种方法的批量实验清单：
 
 ```bash
 PYTHONPATH=scripts python3 scripts/generate_research_manifest.py \
@@ -269,7 +266,7 @@ PYTHONPATH=scripts python3 -m pytest -q tests
 ## 文档
 
 - `docs/dual_arm_research_protocol.md`：研究假设、对照组和统计要求
-- `docs/thesis_execution_plan.md`：十项工作、复现实验和实机接入计划
+- `docs/thesis_execution_plan.md`：项目执行、复现实验和实机接入计划
 - `docs/architecture.md`：系统架构与模块边界
 - `docs/experiment_protocol.md`：单臂前期实验协议
 
