@@ -1,0 +1,47 @@
+<mujoco model="dual_arm_transport_scene">
+  <worldbody>
+    <body name="blue_cube" pos="-1.75 0.57 0.92">
+      <freejoint/>
+      <geom name="blue_cube_geom" type="box" pos="0 0 -0.135" size="0.30 0.20 0.008"
+            mass="1.0" material="cube_blue" friction="0.9 0.05 0.02"/>
+      <!-- Split front/back walls leave centered recessed handholds. -->
+      <geom name="box_front_wall_left" type="box" pos="-0.20 0.188 -0.005" size="0.10 0.007 0.12"
+            mass="0.28" material="cube_blue" friction="0.9 0.05 0.02"/>
+      <geom name="box_front_wall_right" type="box" pos="0.20 0.188 -0.005" size="0.10 0.007 0.12"
+            mass="0.28" material="cube_blue" friction="0.9 0.05 0.02"/>
+      <geom name="box_back_wall_left" type="box" pos="-0.20 -0.188 -0.005" size="0.10 0.007 0.12"
+            mass="0.28" material="cube_blue" friction="0.9 0.05 0.02"/>
+      <geom name="box_back_wall_right" type="box" pos="0.20 -0.188 -0.005" size="0.10 0.007 0.12"
+            mass="0.28" material="cube_blue" friction="0.9 0.05 0.02"/>
+      <geom name="front_recess_grip" type="box" pos="0 0.160 -0.005" size="0.10 0.012 0.035"
+            mass="0.10" rgba="0.06 0.12 0.22 1"/>
+      <geom name="back_recess_grip" type="box" pos="0 -0.160 -0.005" size="0.10 0.012 0.035"
+            mass="0.10" rgba="0.06 0.12 0.22 1"/>
+      <geom name="box_left_wall_front" type="box" pos="-0.288 0.105 -0.005" size="0.007 0.059 0.12" mass="0.22" material="cube_blue"/>
+      <geom name="box_left_wall_back" type="box" pos="-0.288 -0.105 -0.005" size="0.007 0.059 0.12" mass="0.22" material="cube_blue"/>
+      <!-- Side handles: each vertical rail is pinched by one gripper along Y. -->
+      <geom name="left_side_handle" type="box" pos="-0.285 0 -0.005" size="0.030 0.030 0.095" mass="0.08" material="cube_blue" friction="1.4 0.05 0.02"/>
+      <geom name="right_side_handle" type="box" pos="0.285 0 -0.005" size="0.030 0.030 0.095" mass="0.08" material="cube_blue" friction="1.4 0.05 0.02"/>
+      <!-- Upper side ledges provide a visible support surface for both grippers. -->
+      <geom name="left_support_ledge" type="box" pos="-0.325 0 0.117" size="0.050 0.120 0.009" mass="0.08" material="cube_blue" friction="1.4 0.05 0.02"/>
+      <geom name="right_support_ledge" type="box" pos="0.325 0 0.117" size="0.050 0.120 0.009" mass="0.08" material="cube_blue" friction="1.4 0.05 0.02"/>
+      <geom name="box_right_wall_front" type="box" pos="0.288 0.105 -0.005" size="0.007 0.059 0.12" mass="0.22" material="cube_blue"/>
+      <geom name="box_right_wall_back" type="box" pos="0.288 -0.105 -0.005" size="0.007 0.059 0.12" mass="0.22" material="cube_blue"/>
+      <geom name="box_grasp_left" type="box" pos="0 0.215 -0.005" size="0.075 0.012 0.045"
+            mass="0.05" rgba="0.95 0.72 0.12 1" contype="0" conaffinity="0"/>
+      <geom name="box_grasp_right" type="box" pos="0 -0.215 -0.005" size="0.075 0.012 0.045"
+            mass="0.05" rgba="0.95 0.72 0.12 1" contype="0" conaffinity="0"/>
+      <geom name="blue_cube_ballast" type="sphere" pos="0 0 -0.12" size="0.01" mass="0.01"
+            rgba="0 0 0 0" contype="0" conaffinity="0"/>
+      <site name="grasp_left_site" pos="0 0.225 -0.005" size="0.018" rgba="1 0.75 0 1"/>
+      <site name="grasp_right_site" pos="0 -0.225 -0.005" size="0.018" rgba="1 0.75 0 1"/>
+      <site name="box_center" pos="0 0 0.135" size="0.012" rgba="1 1 1 1"/>
+      <site name="grasp_heat_left" pos="-0.325 0 0.135" type="box" size="0.05 0.12 0.012" rgba="1 0.05 0.02 0.75"/>
+      <site name="grasp_heat_right" pos="0.325 0 0.135" type="box" size="0.05 0.12 0.012" rgba="1 0.75 0.02 0.75"/>
+    </body>
+    <body name="dynamic_obstacle" mocap="true" pos="-4.0 -4.0 1.0">
+      <geom name="dynamic_obstacle_geom" type="box" size="0.035 0.006 0.07"
+            rgba="0.92 0.18 0.12 1"/>
+    </body>
+  </worldbody>
+</mujoco>

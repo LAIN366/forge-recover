@@ -1,0 +1,29 @@
+<mujoco model="dual_arm_open_thin_box_workpiece">
+  <compiler angle="degree" coordinate="local"/>
+  <option gravity="0 0 -9.81"/>
+  <asset>
+    <material name="box_body" rgba="0.16 0.38 0.72 1"/>
+    <material name="box_inner" rgba="0.22 0.48 0.82 1"/>
+    <material name="grasp_mark" rgba="0.95 0.72 0.12 1"/>
+    <material name="floor_mat" rgba="0.18 0.20 0.23 1"/>
+  </asset>
+  <worldbody>
+    <light name="key" pos="1 -2 3" dir="-0.2 0.3 -1" diffuse="0.9 0.9 0.9"/>
+    <geom name="floor" type="plane" size="3 3 0.01" material="floor_mat"/>
+    <body name="transport_box" pos="0 0 0.62">
+      <freejoint name="box_free"/>
+      <geom name="box_bottom" type="box" pos="0 0 -0.135" size="0.30 0.20 0.015" mass="1.0" material="box_inner" friction="0.9 0.05 0.02"/>
+      <geom name="box_front_wall" type="box" pos="0 0.188 -0.005" size="0.30 0.012 0.12" mass="0.55" material="box_body" friction="0.9 0.05 0.02"/>
+      <geom name="box_back_wall" type="box" pos="0 -0.188 -0.005" size="0.30 0.012 0.12" mass="0.55" material="box_body" friction="0.9 0.05 0.02"/>
+      <geom name="box_left_wall" type="box" pos="-0.288 0 -0.005" size="0.012 0.164 0.12" mass="0.45" material="box_body" friction="0.9 0.05 0.02"/>
+      <geom name="box_right_wall" type="box" pos="0.288 0 -0.005" size="0.012 0.164 0.12" mass="0.45" material="box_body" friction="0.9 0.05 0.02"/>
+      <geom name="grasp_left" type="box" pos="0 0.215 -0.005" size="0.075 0.012 0.045" mass="0.05" material="grasp_mark" contype="0" conaffinity="0"/>
+      <geom name="grasp_right" type="box" pos="0 -0.215 -0.005" size="0.075 0.012 0.045" mass="0.05" material="grasp_mark" contype="0" conaffinity="0"/>
+      <geom name="grasp_side_left" type="box" pos="-0.315 0 -0.005" size="0.012 0.075 0.045" mass="0.05" material="grasp_mark" contype="0" conaffinity="0"/>
+      <geom name="grasp_side_right" type="box" pos="0.315 0 -0.005" size="0.012 0.075 0.045" mass="0.05" material="grasp_mark" contype="0" conaffinity="0"/>
+      <site name="grasp_left_site" pos="0 0.225 -0.005" size="0.018" rgba="1 0.75 0 1"/>
+      <site name="grasp_right_site" pos="0 -0.225 -0.005" size="0.018" rgba="1 0.75 0 1"/>
+      <site name="box_center" pos="0 0 0.135" size="0.012" rgba="1 1 1 1"/>
+    </body>
+  </worldbody>
+</mujoco>
