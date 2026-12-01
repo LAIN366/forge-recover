@@ -97,7 +97,7 @@ RTX 3050 Laptop 4 GiB 建议训练 `YOLO11s-seg`，使用 640 输入、AMP 和 b
 ```text
 dual_recovery/
 ├── configs/                         # 可复现实验配置
-├── docs/                            # 架构、实验协议和论文执行计划
+├── docs/                            # 架构、实验协议和项目执行计划
 ├── robots/                          # Cruzr S2 URDF 与网格
 ├── scripts/
 │   ├── cruzr_sim/
@@ -266,7 +266,7 @@ PYTHONPATH=scripts python3 -m pytest -q tests
 ## 文档
 
 - `docs/dual_arm_research_protocol.md`：研究假设、对照组和统计要求
-- `docs/thesis_execution_plan.md`：项目执行、复现实验和实机接入计划
+- `docs/project_execution_plan.md`：项目执行、复现实验和实机接入计划
 - `docs/architecture.md`：系统架构与模块边界
 - `docs/experiment_protocol.md`：单臂前期实验协议
 

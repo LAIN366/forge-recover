@@ -16,7 +16,7 @@ MUJOCO_GL=egl PYTHONPATH=scripts python3 scripts/run_dual_arm_experiments.py \
   --output results/fsm_vs_ours
 ```
 
-For the thesis experiment, use 30 or more held-out paired seeds and a frozen recovery
+For the project evaluation, use 30 or more held-out paired seeds and a frozen recovery
 experience graph. Then install the optional plotting dependency and generate the figure:
 
 ```bash

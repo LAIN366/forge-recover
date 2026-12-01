@@ -1,6 +1,6 @@
 # Research Contributions and Evidence Map
 
-This document defines the thesis claims before experiments are run. Engineering
+This document defines the project evaluation scope before experiments are run. Engineering
 features are not counted as contributions unless a controlled ablation isolates
 their causal effect.
 

@@ -1,4 +1,4 @@
-# Thesis Execution Plan and Reproducibility Contract
+# Project Execution Plan and Reproducibility Contract
 
 ## Research pipeline
 
