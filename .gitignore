@@ -18,5 +18,4 @@ runs/
 models/
 datasets/
 data/my_traj1/*.db3
-data/my_traj1/routes.json
 *.out

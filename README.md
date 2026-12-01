@@ -130,6 +130,39 @@ dual_recovery/
 
 ## 仿真验收
 
+### 搬箱子巡线一键复现
+
+该任务执行完整组合闭环：双臂抓住并抬起箱子，Nav2 MPPI 根据仓库内置的记录路线
+输出 `/cmd_vel`，MuJoCo 按差速轮式底盘约束运动；RViz 同时显示占据栅格、参考路线、
+机器人当前位置和实际轨迹。到达终点后机器人继续保持托举，不执行放箱动作。
+
+Ubuntu 22.04 + ROS 2 Humble 安装依赖：
+
+```bash
+sudo apt update
+sudo apt install -y ros-humble-nav2-controller \
+  ros-humble-nav2-mppi-controller ros-humble-rviz2
+python3 -m pip install -r requirements-repro.txt
+```
+
+一键启动 MuJoCo 与 RViz：
+
+```bash
+cd forge-recover
+bash scripts/run_box_route_mppi.sh
+```
+
+服务器或自动回归使用无界面模式：
+
+```bash
+HEADLESS=1 RVIZ=0 bash scripts/run_box_route_mppi.sh
+```
+
+复现所需的轻量路线、地图和障碍参数已包含在 `data/my_traj1/`。原始 ROS bag 只用于
+重新提取资产，不是运行该组合任务的必要依赖。成功日志应包含
+`MPPI BOX TRANSPORT: full route accepted` 和 `mppi_transport_complete`。
+复现配置使用 0.25 m 的底盘终点容差；这是移动底盘到站判定，不是机械臂抓取精度。
+
 在项目根目录运行正常双臂运输：
 
 ```bash

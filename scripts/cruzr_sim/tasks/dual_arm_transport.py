@@ -1057,8 +1057,9 @@ def run(
                 route_goal = route_waypoints[-1] if route_waypoints is not None else np.array(
                     [target_position[0], base_xy[1]], dtype=float
                 )
+                route_goal_distance = float(np.linalg.norm(route_goal - base_xy))
                 if (
-                    np.linalg.norm(route_goal - base_xy) < 0.08
+                    route_goal_distance < 0.25
                     and abs(linear_x) < 0.05
                     and abs(angular_z) < 0.15
                 ):
@@ -1071,6 +1072,14 @@ def run(
                         distance=float(np.linalg.norm(target_object_position[:2] - data.xpos[object_body, :2])),
                     )
                     continue
+                if mppi_result is not None and mppi_result.done():
+                    result = mppi_result.result()
+                    if result is None or result.status != 4:
+                        status = -1 if result is None else int(result.status)
+                        raise RuntimeError(
+                            "MPPI transport stopped before the route goal: "
+                            f"status={status}, distance={route_goal_distance:.3f}"
+                        )
             elif route_waypoints is not None:
                 while (
                     route_index < len(route_waypoints) - 1
